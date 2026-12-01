@@ -1,0 +1,19 @@
+package vn.rikkei.cinemabox.booking;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+
+/** Dữ liệu đầu vào khi đặt vé cho một suất chiếu. */
+public record BookingRequest(
+        @NotNull(message = "customerId là bắt buộc")
+        Long customerId,
+
+        @NotNull(message = "showtimeId là bắt buộc")
+        Long showtimeId,
+
+        @NotNull(message = "quantity là bắt buộc")
+        @Min(value = 1, message = "quantity phải từ 1 đến 6")
+        @Max(value = 6, message = "quantity phải từ 1 đến 6")
+        Integer quantity) {
+}
